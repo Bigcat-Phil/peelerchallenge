@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7c95d" />
+    <title>皮むき職人</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="皮むき職人">
+      <section id="titleScreen" class="screen title-screen">
+        <div class="title-art" aria-hidden="true">
+          <div class="title-fruit"></div>
+          <div class="title-knife"></div>
+          <div class="title-ribbon"></div>
+        </div>
+        <div class="title-copy">
+          <p class="eyebrow">KNIFE PEELING GAME</p>
+          <h1>皮むき職人</h1>
+          <p class="subtitle">ナイフで薄く長くむこう。</p>
+        </div>
+        <nav class="menu title-menu">
+          <button id="startButton" class="primary-button cool title-play" type="button">Play</button>
+          <button id="titleContinueButton" class="primary-button cool title-continue hidden" type="button">Continue</button>
+          <button id="howToButton" class="ghost-button title-howto" type="button">How to play</button>
+        </nav>
+      </section>
+
+      <section id="howToScreen" class="screen panel-screen hidden">
+        <header class="screen-head">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <h2>遊び方</h2>
+        </header>
+        <div class="info-panel">
+          <p>目指せ皮むき名人！<br />果物のまわりをなぞると皮がむけます。<br />薄すぎても厚すぎても皮が切れるので注意！<br />最高記録に挑戦しよう！</p>
+          <p>※途中でやめたい時は右上のホームボタンでタイトルへ戻れます。<br />※免責・その他 ：本ゲームのご利用に際して、如何なる保証も行いません。ご利用は自己責任でお願いします。</p>
+        </div>
+        <button id="howToBackButton" class="primary-button narrow" type="button">タイトルへ</button>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden">
+        <button id="homeInGameButton" class="home-button" type="button" aria-label="タイトルへ戻る">⌂</button>
+        <header class="game-hud">
+          <div><span>レベル</span><strong id="levelText">1</strong></div>
+          <div><span>完成度</span><strong id="completeText">0%</strong></div>
+          <div><span>トータルスコア</span><strong id="scoreText">0</strong></div>
+          <div><span>タイム</span><strong id="timeText">0.0秒</strong></div>
+        </header>
+        <div class="meter-row">
+          <span>厚い</span>
+          <div class="thickness-meter" aria-label="皮の厚みゲージ">
+            <div class="ideal-zone"></div>
+            <div id="thicknessNeedle" class="thickness-needle"></div>
+          </div>
+          <span>薄い</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" aria-label="皮むきゲーム画面"></canvas>
+          <div id="startHint" class="start-hint">リンゴ</div>
+          <div id="toast" class="toast hidden"></div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen panel-screen result-screen hidden">
+        <header class="screen-head">
+          <p id="bestBadge" class="best-badge hidden">自己ベスト更新！</p>
+          <p class="eyebrow">RESULT</p>
+        </header>
+        <div class="result-card">
+          <div><span>到達レベル</span><strong id="resultLevel">1</strong></div>
+          <div><span>トータルスコア</span><strong id="resultScore">0</strong></div>
+          <div><span>トータルタイム</span><strong id="resultTime">0.0秒</strong></div>
+          <div><span>自己ベスト</span><strong id="bestText">Lv.1 / 0点</strong></div>
+        </div>
+        <nav class="menu compact">
+          <button id="continueButton" class="primary-button" type="button">続きのレベルから</button>
+          <button id="retryButton" class="ghost-button" type="button">レベル1から</button>
+          <button id="titleButton" class="ghost-button" type="button">タイトルへ</button>
+        </nav>
+      </section>
+    </main>
+    <script src="./game.js"></script>
+  </body>
+</html>
